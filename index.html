@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cineflix</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!--  =============    MENU   =================  -->
+    <div class="navbar navbar-dark bg-dark mb-0 sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-film"></i>
+                CineFlix
+            </span>
+            <div class="d-flex gap-2">
+                <span class="userLogged text-white h2"></span>
+                <!-- Button trigger modal -->
+            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalApp">
+                <i class="bi bi-plus-circle"></i>
+            Agregar Pelicula
+            </button>
+                <button id="btnEntrar" class="btn btn-primary">Entrar</button>
+                <button id="btnSalir" class="btn btn-danger" style="display: none;">Salir</button>
+            </div>
+        </div>
+    </div>
+    <!--  =============   LOGIN / REGISTER=================  -->
+    <div id="loginSection" class="login-container">
+        <div class="login-card">
+            <h2 class="text-center mb-4"> <i class="bi bi-film"></i> CineFlix</h2>
+            <!-- Tabs de login y registro -->
+            <ul class="nav nav-tabs mb-4" id="authTabs" role="tablist">
+                <li class="nav-item">
+                    <button data-bs-target="#Login" data-bs-toggle="tab" type="button" role="tab" id="login-tab" class="nav-link active">Login</button>
+                </li>
+                <li class="nav-item">
+                    <button data-bs-target="#Register" data-bs-toggle="tab" type="button" role="tab" id="Register-tab" class="nav-link">Register</button>
+                </li>   
+            </ul>
+            <!-- Contenido de login y registro -->
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="Login" role="tabpanel">
+                        <form id="formLogin">
+                            <div class="mb-3">
+                                <label for="inputUser" class="form-label">Usuario</label>
+                                <input required placeholder="Ingrese Usuario" type="text" class="form-control" id="inputUser">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputPassword" class="form-label">Password</label>
+                                <input required placeholder="Ingrese Contaseña" type="password" class="form-control" id="inputPassword">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                        </form>
+                    </div>
+                    <div class="tab-pane fade" id="Register" role="tabpanel">
+                        <form id="formRegister">
+                            <div class="mb-3">
+                                <label for="inputNombre" class="form-label">Nombre Completo</label>
+                                <input required placeholder="Tu Nombre Completo" type="text" class="form-control" id="inputNombre">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputEmail" class="form-label">EMail</label>
+                                <input required placeholder="Tu@email" type="Email" class="form-control" id="inputEmail">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputUserReg" class="form-label">Usuario</label>
+                                <input required placeholder="Nombre de Usuario Unico" type="text" class="form-control" id="inputUserReg">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputPasswordReg" class="form-label">Password</label>
+                                <input required placeholder="Minimo 6 Caracteres" type="password" class="form-control" id="inputPasswordReg">
+                                <small class="text-muted">Debes tener al menos 6 caracteres</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputConfirmPassword" class="form-label">Confirmar Password</label>
+                                <input required placeholder="confirmar Contraseña" type="password" class="form-control" id="inputConfirmPassword">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Crear Cuenta</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--  =============   SESION DASHBOARD   =================  -->
+        <div id="dashboard" style ="display: none;">
+
+            <!--  =============   SECCION SLIDES DE PELICULAS   =================  -->
+            <div class="container my-4">
+                <h4 class="mb-3">Películas en Destaque</h4>
+                <div class="slide-wrapper">
+                    <div id="slideContainer" class="slide-container">
+                        <!--  Slides generados dinámicamente  -->
+                    </div>
+                    <button id="btnSlideAnterior" class="btn-slide btn-slide-prev" onclick="deslizarAnterior()">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button id="btnSlideSiguiente" class="btn-slide btn-slide-next" onclick="deslizarSiguiente()">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <div id="slideIndicadores" class="slide-indicadores">
+                    <!--  Indicadores generados dinámicamente  -->
+                </div>
+            </div>
+
+            <!--  =============   GIRD DE PELICULAS   =================  -->
+            <div class="container my-4">
+                <h4 class="mb-3">Todas las películas</h4>
+                <div class="row mb-3 align-items-center">
+                    <div class="col-md-6">
+                        <input id="inputBuscar" type="search" class="form-control" placeholder="Buscar por título, director o descripción...">
+                    </div>
+                    <div class="col-md-4">
+                        <select id="selectGeneroFiltro" class="form-select">
+                            <option value="Todos">Todos los géneros</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button id="btnLimpiarFiltros" class="btn btn-outline-primary w-100">Limpiar</button>
+                    </div>
+                </div>
+                <div id="gridPeliculas" class="row g-4">
+                    <!--  =============   Aqui van las peliculas dinamicamente   =================  -->
+                </div>
+                <div id="sinResultados" class="alert alert-info text.center" style="display: none;">
+                    <i class="bi bi-search"></i> No se encontraron películas.
+                </div>
+            </div>
+        </div>
+
+
+            <!-- ==============   MODAL AGREGAR PELICULA   ============= -->
+        <div class="modal fade" id="modalApp" tabindex="-1" aria-labelledby="modalAppLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modalAppLabel">Agregar Película</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formPelicula">
+                            <div class="mb-3">
+                                <label for="inputTitulo" class="form-label">Titulo</label>
+                                <input required type="text" class="form-control" id="inputTitulo">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputGenero" class="form-label">Genero</label>
+                                <select class="form-select" name="genero" id="inputGenero" required>
+                                    <option value="">Seleccione Genero</option>
+                                    <option value="Accion">Acción</option>
+                                    <option value="Drama">Drama</option>
+                                    <option value="Ciencia Ficcion">Ciencia Ficción</option>
+                                    <option value="Terror">Terror</option>
+                                    <option value="Miedo">Miedo</option>
+                                    <option value="Comedia">Comedia</option>
+                                    <option value="Aventura">Aventura</option>
+                                    <option value="Animado">Animado</option>
+                                    <option value="Cristianas">Cristianas</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputDirector" class="form-label">Director</label>
+                                <input type="text" class="form-control" id="inputDirector">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputAno" class="form-label">Año</label>
+                                <input type="number" class="form-control" id="inputAno" min="1900" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputCalificacion" class="form-label">Calificación (1-10)</label>
+                                <input type="number" class="form-control" id="inputCalificacion" min="1" max="10" step="0.1" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputDescripcion" class="form-label">Descripción</label>
+                                <textarea class="form-control" id="inputDescripcion" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputImagen" class="form-label">URL de Imagen</label>
+                                <input type="url" class="form-control" id="inputImagen" required>
+                            </div>
+                        </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnGuardarPelicula">Guardar</button>
+            </div>
+            </div>
+        </div>
+        </div>
+        
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+</html>
